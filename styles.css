@@ -1,0 +1,331 @@
+@import url('https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Press+Start+2P&display=swap');
+:root {
+  --base: #F6B7CD;
+  --base-light: #FFE9F0;
+  --base-dark: #ecb4c8;
+  --shadow: #eeaac5;
+  --letter: #FFF5F9;
+  --heart: rgb(255, 184, 211);
+}
+
+body {
+ background-image: url('./bg1.jpg');
+    background-position: center; 
+  background-repeat: no-repeat; 
+  background-size: cover;
+ overflow: hidden;
+ position: relative; 
+}
+* {
+  border: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.container {
+       animation: float 3s ease-in-out infinite; 
+
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  
+  position: relative;
+  perspective: 600px;
+}
+
+.shadow {
+  position: absolute;
+  width: 200px;
+  height: 1px;
+  background: transparent;
+  border-radius: 30%;
+  box-shadow: 50px 100px 10px 5px rgba(41, 41, 41, 0.13);
+}
+
+.letter {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 280px;
+  min-height: 160px;
+  height: auto;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  z-index: 15;
+  border-radius: 2px;
+  background: var(--letter);
+  box-shadow: 0px 1px 7px -2px var(--base);
+  overflow: hidden; /* ซ่อนเนื้อหาด้านในที่เกินออกมา */
+  transition: overflow 0.1ms ease;
+  /* แนะนำให้เพิ่ม position กับ max-height เผื่อปรับเพิ่มเติม */
+  font-family: "Mali", cursive;
+
+}
+
+.letter .body {
+  padding: 20px;
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  color: rgb(94, 94, 94);
+  gap: 10px;
+  overflow: hidden; 
+}
+
+.letter .body .close {
+  position: absolute;
+  right: 8px;
+  top: 0;
+  font-size: 20px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.letter .body .next {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 8px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  font-weight: 400;
+}
+
+.letter .body .message {
+  font-size: 15px;
+  font-weight: 900;
+  text-align: start;
+  color: var(--base-dark);
+}
+.letter .body p{
+  font-size: 12px;
+  text-align: start;
+}
+#embed-iframe {
+ scale: 0.7;
+  
+}
+
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 180px;
+  background: linear-gradient(#cccbd7 0.5px, var(--base-light) 0.5px);
+  cursor: pointer;
+
+  }
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  border-top: 115px solid #f5bed1;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  box-sizing: border-box;
+  z-index: 30;
+  transform-origin: top;
+  filter: drop-shadow(0px 5px 5px rgba(0, 0, 0, 0.096));
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 300px;
+  height: 180px;
+  z-index: 25;
+  background:
+    /* bottom-right */ linear-gradient(
+        30deg,
+        var(--base-dark) 47%,
+        var(--shadow) 50%,
+        var(--base) 50%
+      )
+      150px 89px / 150px 91px no-repeat,
+    /* top-left */
+      linear-gradient(
+        31deg,
+        var(--base) 49%,
+        transparent 50%
+      )
+      0px 0px / 152px 90px no-repeat,
+    /* bottom-left */
+      linear-gradient(
+        150deg,
+        var(--base) 50%,
+        var(--shadow) 50%,
+        var(--base-dark) 53%
+      )
+      0px 89px / 151px 91px no-repeat,
+    /* top-right */
+      linear-gradient(
+        148.7deg,
+        transparent 50%,
+        var(--base) 51%
+      )
+      150px 0px / 150px 90px no-repeat;
+}
+
+.image1 {
+  margin-top: 20px;
+  width: 80%;
+  height: 150px;
+  object-fit: contain;
+  object-position:center;
+}
+
+.heart {
+  position: fixed;
+  font-size: 20px;
+  pointer-events: none;
+  z-index: 23;
+  animation: floatExplode 3.2s ease-out forwards;
+  opacity: 0.9;
+  user-select: none;
+}
+
+@keyframes floatExplode {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+
+
+.flip-container {
+  perspective: 1000px;
+  width: 280px;
+  height: 160px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 15;
+
+  
+}
+
+.flipper {
+  width: 100%;
+  height: 100%;
+  transition: 0.8s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.flipper.flipped {
+  transform: rotateY(180deg);
+}
+
+.letter {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  background: var(--letter);
+  border-radius: 2px;
+  box-shadow: 0px 1px 7px -2px var(--base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter.back {
+  transform: rotateY(180deg);
+}
+
+
+@keyframes float {
+ 0% {
+ transform: translateY(0);
+ }
+ 50% {
+ transform: translateY(-10px); /* ปรับค่าตามต้องการ */
+ }
+ 100% {
+ transform: translateY(0);
+ }
+}
+
+
+
+.petal {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  transform: rotate(var(--angle, 0deg)); /* หมุนทั้งหัวใจแบบสุ่ม */
+  animation: floatPetals 10s linear infinite;
+}
+
+/* ตัวหัวใจจริงๆ */
+.petal-shape {
+  width: 20px;
+  height: 20px;
+  background: var(--heart);
+  transform: rotate(220deg); /* หมุนเพื่อสร้างหัวใจ */
+  position: relative;
+}
+
+.petal-shape::before,
+.petal-shape::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: var(--heart);
+  border-radius: 50%;
+}
+
+.petal-shape::before {
+  top: -10px;
+  left: 0;
+}
+
+.petal-shape::after {
+  top: 0;
+  left: 10px;
+}
+
+@keyframes floatPetals {
+  0% {
+    transform: translateY(-140vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(calc(var(--spin-dir, 1) * 360deg));
+    opacity: 0;
+  }
+}
+.moon-text{
+  margin-top: 50px;
+}
+
+.image2{
+  width: 110%;
+  margin-top: 10px;
+  border-radius: 10px;
+}

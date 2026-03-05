@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+  </head>
+  <body>
+    <script>
+      for (let i = 0; i < 30; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+
+        // สุ่มตำแหน่งซ้าย
+        petal.style.left = `${Math.random() * 100}vw`;
+
+        // ความช้า: ตก 10–15 วินาที
+        petal.style.animationDuration = `${10 + Math.random() * 5}s`;
+
+        // ให้บางดวงเริ่มตกทันที บางดวงตกหลังจากนั้น (delay แบบติดลบทำให้เริ่มกลางแอนิเมชัน)
+        petal.style.animationDelay = `${-Math.random() * 10}s`;
+
+        // สุ่มความโปร่งใส
+        petal.style.opacity = Math.random();
+
+        // สุ่มองศาเอียงหัวใจ
+        petal.style.setProperty("--angle", `${Math.random() * 360}deg`);
+
+        // สุ่มทิศหมุน (1 = ตามเข็ม, -1 = ทวนเข็ม)
+        petal.style.setProperty("--spin-dir", Math.random() < 0.5 ? 1 : -1);
+
+        // ใส่ shape ของหัวใจ
+        const shape = document.createElement("div");
+        shape.className = "petal-shape";
+        petal.appendChild(shape);
+
+        document.body.appendChild(petal);
+      }
+    </script>
+
+    <div class="container">
+      <div class="content">
+        <div class="envelope" onclick="openCard()"></div>
+
+        <!-- ✅ ใส่ flip-container และ flipper -->
+        <div class="flip-container" onclick="flipCard()">
+          <div class="flipper">
+            <div class="letter front">
+              <div class="body">
+                <span
+                  class="close"
+                  onclick="event.stopPropagation(); closeCard()"
+                  >x</span
+                >
+                <div class="message">
+                some one who (always) love you
+                </div>
+                <p>
+                  เอาไงดี แกเป็นคนนึงที่สุดยอดมากเลยหละ อย่างที่แกรู้เราชอบแกตั้งแต่ที่เจอในค่ายละ และก็ยังชอบมาตลอด ตลอดระยะเวลาที่ผ่านมา เราทั้งคู่ต่างทะเลาะกันบ่อยมาก พยายามแยกจากกัน แต่ก็จากกันไม่ขาด ไม่รู้ทำไม เราทั้งคู่คุยอะไรเยอะมาก เราต่างกันปรึกษาไปมา เจอเรื่องอะไรมาก็ชอบเล่ากัน ถึงแม้ว่าเราเป็นคนชวนคุยไม่เก่ง แต่ก็ยังอยากคุยกับแกอยู่นะ ขอบคุณที่คอยซัพพอร์ทเราอยู่ตลอด ถ้าไม่มีแก เราตอนนี้ก็คงเป็นคนล้มเหลวคนนึงเลยหละะ แกก็ยังเป็นคนที่เก่งตลอด เก่งเสมอมา แกเป็นคนที่เข้มแข็งมาก ทุกครั้งที่ได้ฟังเรื่องที่แกเล่า รู้เลยส่าแกผ่านอะไรมาเยอะมาก แกเสียน้ำตาเยอะมากๆ แกรัก อบน. มากกว่าสิ่งใด 5454555 ขอบคุณนะที่ทุกครั้งรู้สึกไม่ดี ก็โทรมาตลอด ถ้าเอานิสัยแกละก็ แกนิสัยดีมากกกกกเลยหละ ไม่เคยเจอคนที่ดีขนาดนี้ จริงๆ ไม่มีใครแทนแกได้เลย แกทำให้เราเป็นตัวเราเวอร์ชั่นนี้ ซึ่งเราดีใจมากๆ บางครั้งเราไม่ค่อยเชื่อมั่นในตัวของเรา แต่แกก็กลับเชือมันในตัวของเราตลอด ขอบคุณนะ ขอบคุณจริงๆ ไม่มีอะไรเลย นอกจากขอบคุณที่เราได้เจอกัน 
+                </p>
+                <span class="next">click</span>
+              </div>
+            </div>
+            <div class="letter back">
+              <div class="body">
+                <span
+                  class="close"
+                  onclick="event.stopPropagation(); closeCard()"
+                  >x</span
+                >
+                <p class="moon-text">ขอให้ทุกวันของแกเต็มไปด้วยรอยยิ้มเหมือนที่แกทำให้เรายิ้มได้เสมอ :)</p>
+               <img src="./cute_girl.jpg" class="image2" />
+                <iframe
+                  id="embed-iframe"
+                  data-testid="embed-iframe"
+                  style="border-radius: 12px"
+src="https://open.spotify.com/embed/track/0WmHAw7c5LppZdca1amE6f?utm_source=generator"                  loading="lazy"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shadow"></div>
+      </div>
+    </div>
+    <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CSSRulePlugin.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
